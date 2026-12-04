@@ -55,7 +55,7 @@ const NEWS = [
 const card = "border border-border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md";
 
 export function HomeSections() {
-  return <div className="mt-16 space-y-16">
+  return <div className="space-y-16">
     <section>
       <Head n={1} kicker="La ville en chiffres" title="Yaoundé en quelques chiffres" sub="Quelques repères sur la capitale aux sept collines." />
       <div className="mt-6 grid grid-cols-2 gap-4 xl:grid-cols-4">

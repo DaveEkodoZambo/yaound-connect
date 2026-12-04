@@ -103,7 +103,7 @@ function Home_() {
 
       <main className="mx-auto grid max-w-[1600px] grid-cols-1 gap-10 px-4 py-10 lg:grid-cols-[260px_minmax(0,1fr)_320px] lg:px-8 xl:grid-cols-[300px_minmax(0,1fr)_400px]">
         {/* Accès rapides */}
-        <aside className="lg:order-1">
+        <aside className="order-1 lg:order-1">
           <h2 className="text-center text-2xl">Accès rapides</h2>
           <ul className="mt-6 space-y-2">
             {QUICK_LINKS.map(({ icon: Icon, label, ...item }) => (
@@ -139,7 +139,7 @@ function Home_() {
         </aside>
 
         {/* Flux principal */}
-        <div className="lg:order-2">
+        <div className="order-2 lg:order-2">
           {/* À la une */}
           <article>
             <HeroSlider />
@@ -163,11 +163,10 @@ function Home_() {
             </div>
           </article>
 
-          <HomeSections />
         </div>
 
         {/* Fil info */}
-        <aside className="bg-surface p-6 lg:order-3 lg:col-span-1">
+        <aside className="order-4 bg-surface p-6 lg:order-3 lg:row-span-2 lg:self-start">
           <h2 className="text-3xl text-accent-red">Fil info</h2>
           <ul className="mt-6 space-y-8">
             {FIL_INFO.map((item, i) => (
@@ -192,6 +191,11 @@ function Home_() {
             ))}
           </ul>
         </aside>
+
+        {/* Sections : occupent la colonne de gauche et le flux central, sans vide à gauche */}
+        <div className="order-3 lg:order-4 lg:col-span-2">
+          <HomeSections />
+        </div>
       </main>
 
       <SiteFooter />
