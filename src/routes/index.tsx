@@ -8,19 +8,14 @@ import {
   ExternalLink,
   Paperclip,
   Clock,
-  Download,
   History,
 } from "lucide-react";
 
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { AirQuality } from "@/components/site/AirQuality";
-import cardMobilite from "@/assets/yaounde-mobilite.jpg";
-import cardMarche from "@/assets/yaounde-marche.jpg";
-import featureParc from "@/assets/yaounde-espace-vert.jpg";
-import cardStade from "@/assets/yaounde-stade.jpg";
-import cardEau from "@/assets/yaounde-eau.jpg";
 import { HeroSlider } from "@/components/site/HeroSlider";
+import { HomeSections } from "@/components/site/HomeSections";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -168,127 +163,7 @@ function Home_() {
             </div>
           </article>
 
-          {/* Deux cartes */}
-          <div className="mt-16 grid gap-10 sm:grid-cols-2 sm:divide-x sm:divide-border">
-            <CardArticle
-              image={cardMobilite}
-              alt="Taxis et autobus circulant sur une grande avenue de Yaoundé"
-              kicker="Service"
-              title="Mobilité urbaine : mieux circuler sur les grands axes de la capitale"
-              className="sm:pr-10"
-            />
-            <CardArticle
-              image={cardMarche}
-              alt="Commerçantes et clientes dans un marché de Yaoundé"
-              kicker="Actualité"
-              title="Marchés de quartier : proximité, produits locaux et salubrité"
-              className="sm:pl-10"
-            />
-          </div>
-
-          {/* Dossier */}
-          <article className="mt-20">
-            <span className="eyebrow text-accent-blue">Dossier</span>
-            <h2 className="mt-3 max-w-[22ch] text-4xl leading-[1.08] sm:text-5xl">
-              Les noms populaires qui dessinent la géographie de Yaoundé
-            </h2>
-          </article>
-
-          <div className="mt-16 grid gap-10 sm:grid-cols-2 sm:divide-x sm:divide-border">
-            <CardArticle
-              image={cardStade}
-              alt="Jeunes jouant au football sur un terrain de quartier à Yaoundé"
-              kicker="Histoire"
-              title="Stade Malien : un héritage de la CAN 1972 au cœur de Nkoldongo"
-            />
-            <CardArticle
-              image={cardEau}
-              alt="Habitants utilisant une borne-fontaine dans un quartier de Yaoundé"
-              kicker="Mémoire urbaine"
-              title="Borne Fontaine : quand six points d’eau donnaient leur nom à Emana"
-              className="sm:pl-10"
-            />
-          </div>
-
-          {/* Grande actualité */}
-          <article className="mt-20">
-            <img
-              src={featureParc}
-              width={1280}
-              height={760}
-              loading="lazy"
-              alt="Vue d’un espace vert aménagé dans les collines de Yaoundé"
-              className="w-full object-cover"
-            />
-            <div className="relative z-10 -mt-8 bg-background pt-6 sm:-mt-24 sm:ml-10 sm:pl-8 sm:pr-10 sm:pt-10">
-              <span className="eyebrow text-accent-blue">Actualité</span>
-              <h2 className="mt-3 max-w-[18ch] text-4xl leading-[1.06] sm:text-5xl">
-                Espaces verts : préserver la nature au cœur de la ville aux sept collines
-              </h2>
-            </div>
-          </article>
-
-          {/* Newsletter */}
-          <section className="mt-20 border-2 border-accent-blue px-6 py-10 text-center sm:px-12">
-            <h2 className="text-3xl text-accent-blue sm:text-4xl">La newsletter de Yaoundé</h2>
-            <p className="mx-auto mt-5 max-w-[40ch] font-display text-lg font-bold text-accent-blue sm:text-xl">
-              Chaque vendredi, recevez directement par email toute l'actualité yaoundéenne.
-            </p>
-            <form
-              className="mx-auto mt-8 flex max-w-xl flex-col sm:flex-row"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <label className="sr-only" htmlFor="newsletter-email">
-                Votre adresse e-mail
-              </label>
-              <input
-                id="newsletter-email"
-                type="email"
-                required
-                placeholder="Votre adresse e-mail"
-                className="min-w-0 flex-1 bg-surface px-5 py-4 text-[1.05rem] text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-accent-blue"
-              />
-              <button
-                type="submit"
-                className="bg-accent-red px-8 py-4 font-display font-bold text-brand-foreground transition-opacity hover:opacity-90"
-              >
-                S'inscrire
-              </button>
-            </form>
-          </section>
-
-          {/* Magazine */}
-          <section className="mt-20 bg-brand px-6 py-14">
-            <div className="mx-auto grid max-w-3xl items-center gap-10 sm:grid-cols-2">
-              <div className="bg-surface p-6">
-                <div className="aspect-[3/4] bg-background p-5">
-                  <p className="font-display text-3xl font-black text-accent-red">À YAOUNDÉ</p>
-                  <p className="mt-2 text-xs text-foreground/70">
-                    Le magazine des habitantes et des habitants
-                  </p>
-                  <div className="mt-6 h-1/2 bg-surface" />
-                  <p className="mt-6 font-display text-xl font-black text-brand">
-                    À vos marques, prêts, rentrée
-                  </p>
-                </div>
-              </div>
-              <div className="text-center text-brand-foreground">
-                <h2 className="text-3xl">Magazine À Yaoundé</h2>
-                <a
-                  href="#"
-                  className="mt-8 inline-flex items-center gap-3 font-display font-bold text-brand-foreground hover:underline"
-                >
-                  <Download className="h-5 w-5" />
-                  Dernier numéro
-                </a>
-                <p className="mt-6">
-                  <a href="#" className="text-sm text-brand-foreground/85 hover:underline">
-                    Voir tous les numéros
-                  </a>
-                </p>
-              </div>
-            </div>
-          </section>
+          <HomeSections />
         </div>
 
         {/* Fil info */}
@@ -324,31 +199,3 @@ function Home_() {
   );
 }
 
-function CardArticle({
-  image,
-  alt,
-  kicker,
-  title,
-  className = "",
-}: {
-  image: string;
-  alt: string;
-  kicker: string;
-  title: string;
-  className?: string;
-}) {
-  return (
-    <article className={className}>
-      <img
-        src={image}
-        width={720}
-        height={560}
-        loading="lazy"
-        alt={alt}
-        className="aspect-[9/7] w-full object-cover"
-      />
-      <p className="mt-5 eyebrow text-accent-blue">{kicker}</p>
-      <h3 className="mt-3 text-2xl leading-tight">{title}</h3>
-    </article>
-  );
-}
